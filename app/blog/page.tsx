@@ -28,7 +28,7 @@ export default function BlogPage() {
       title: "The Future of Web Development",
       excerpt: "Exploring emerging trends in web development including AI integration, WebAssembly, and new JavaScript frameworks. Discover what's coming next in the world of web technology.",
       content: "Full article content here...",
-      date: "December 10, 2024",
+      date: "December 10, 2024",n
       readTime: "7 min read",
       category: "Web Development",
       author: "John Doe",
