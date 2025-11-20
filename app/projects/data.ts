@@ -3,7 +3,7 @@ export type Person = {
   name: string;
   role: string;
   company: string;
-  image: string; // path under public, e.g. /people/person.jpg
+  image: string | any;
   workDetails: {
     title: string;
     description: string;
@@ -13,13 +13,31 @@ export type Person = {
   };
 };
 
+export type Company = {
+  id: string;
+  name: string;
+  logo: string;
+  website?: string;
+};
+
+export type TeamWork = {
+  id: string;
+  title: string;
+  instagramUrl: string;
+  description?: string;
+};
+import Durgesh from '../public/people/durgesh_thapa.jpg';
+import Sabita from '../public/people/sabita_karki.jpg';
+import Muna from '../public/people/muna-gauchan.jpg';
+import Anjil from '../public/people/anjil-maskey.jpg';
+import AutoIndustry from '../public/people/auto-industry.jpg';
 export const PEOPLE: Person[] = [
   {
     id: 'durgesh-thapa',
     name: 'Durgesh Thapa',
-    role: 'Brand Ambassador',
+    role: 'Nepali Music Star',
     company: 'CHANGAN Deepal',
-    image: '/people/durgesh-thapa.jpg',
+    image: Durgesh,
     workDetails: {
       title: 'CHANGAN Deepal Marketing Campaign',
       description: 'Executed below-the-line (BTL) campaigns for Nepal\'s premium EV brand, including NADA Auto Show and Exchange Camp.',
@@ -33,29 +51,11 @@ export const PEOPLE: Person[] = [
     }
   },
   {
-    id: 'shristi-shrestha',
-    name: 'Shristi Shrestha',
-    role: 'Miss Nepal',
-    company: 'CHANGAN Deepal',
-    image: '/people/shristi-shrestha.jpg',
-    workDetails: {
-      title: 'Brand Partnership & Creative Direction',
-      description: 'Collaborated on brand campaigns and creative shoots for CHANGAN Deepal\'s premium positioning.',
-      achievements: [
-        'Developed compelling brand narratives for premium EV market',
-        'Created high-impact visual content for social media campaigns',
-        'Enhanced brand credibility through strategic celebrity partnerships'
-      ],
-      skills: ['Brand Strategy', 'Content Creation', 'Celebrity Partnerships', 'Social Media Marketing'],
-      duration: '2023 - Present'
-    }
-  },
-  {
     id: 'sabita-karki',
     name: 'Sabita Karki',
-    role: 'Marketing Lead',
+    role: 'Fashion Model & Ramp Walk Choreographer',
     company: 'Lalpurja Nepal',
-    image: '/people/sabita-karki.jpg',
+    image: Sabita,
     workDetails: {
       title: 'Lalpurja Nepal Digital Growth Strategy',
       description: 'Led comprehensive digital marketing strategy resulting in significant lead generation and engagement growth.',
@@ -71,9 +71,9 @@ export const PEOPLE: Person[] = [
   {
     id: 'muna-gauchan',
     name: 'Muna Gauchan',
-    role: 'Content Creator',
+    role: 'Artist',
     company: 'CHANGAN Deepal',
-    image: '/people/muna-gauchan.jpg',
+    image: Muna,
     workDetails: {
       title: 'Creative Content & Brand Storytelling',
       description: 'Developed engaging content strategies and brand stories that connected with target audiences.',
@@ -87,11 +87,11 @@ export const PEOPLE: Person[] = [
     }
   },
   {
-    id: 'zegal-team',
-    name: 'Zegal Global Team',
-    role: 'International SEO',
-    company: 'Zegal Global',
-    image: '/people/zegal-team.jpg',
+    id: 'anjil-maskey',
+    name: 'Anjil Maskey',
+    role: 'Fashion / Portrait Photographer from Nepal',
+    company: 'Changan Deepal',
+    image: Anjil,
     workDetails: {
       title: 'International SEO Optimization',
       description: 'Led international SEO strategy across Hong Kong, Singapore, UK, Australia, and New Zealand.',
@@ -124,9 +124,62 @@ export const PEOPLE: Person[] = [
   }
 ];
 
+export const COMPANIES: Company[] = [
+  {
+    id: 'changan-deepal',
+    name: 'CHANGAN Deepal',
+    logo: '/companies/changan-deepal.png',
+    website: 'https://changan.com.np'
+  },
+  {
+    id: 'lalpurja-nepal',
+    name: 'Lalpurja Nepal',
+    logo: '/companies/lalpurja-nepal.png',
+    website: 'https://lalpurja.com'
+  },
+  {
+    id: 'nada-auto-show',
+    name: 'NADA Auto Show',
+    logo: '/companies/nada-auto-show.png',
+    website: 'https://nadaautoshow.com'
+  },
+  {
+    id: 'auto-experts',
+    name: 'Auto Experts Nepal',
+    logo: '/companies/auto-experts.png'
+  },
+  {
+    id: 'ev-nepal',
+    name: 'EV Nepal',
+    logo: '/companies/ev-nepal.png'
+  }
+];
+
+export const TEAM_WORKS: TeamWork[] = [
+  {
+    id: 'cake-chautari',
+    title: 'Advertisement for Cake Chautari',
+    instagramUrl: 'https://www.instagram.com/reel/DN0xo4l5Ou5/?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==',
+    description: 'Advertisement for Cake Chautari'
+  },
+  {
+    id: 'cell-fusion',
+    title: 'Advertisement for Cell Fusion',
+    instagramUrl: 'https://www.instagram.com/reel/DNm5eDdSgYX/?utm_source=ig_web_copy_link',
+    description: 'Advertisement for Cell Fusion'
+  },
+  {
+    id: 'cell-fusion-2',
+    title: 'Advertisement for Cell Fusion',
+    instagramUrl: 'https://www.instagram.com/reel/DOEKTuYkj3B/?igsh=NjN6bXJtYTBiMWcz',
+    description: 'Advertisement for Cell Fusion'
+  }
+];
+
 export function getPersonById(id: string) {
   return PEOPLE.find(p => p.id === id);
 }
 
-
-
+export function getCompanyById(id: string) {
+  return COMPANIES.find(c => c.id === id);
+}
